@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQI Monitor Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+
+</head>
+<body>
+
+<div class="nav-bar">
+    <nav class="navbar glass">
+
+    <div class="nav-left">
+
+        <div class="logo">
+            <i class="fas fa-cloud-sun"></i>
+            Weather
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="maps.html">Maps</a></li>
+        </ul>
+
+    </div>
+
+    <div class="nav-search">
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Search city...">
+
+        <button onclick="searchCity()">
+            <i class="fas fa-search"></i>
+        </button>
+
+    </div>
+
+    </nav>
+</div>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <div class="hero glass">
+
+        <div class="hero-content">
+
+            <div>
+                <div class="temperature" id="temp">
+                    32°C
+                </div>
+
+                <div class="location" id="location">
+                    Bhagalpur, India
+                </div>
+
+                <div id="condition">
+                    Clear Sky
+                </div>
+            </div>
+
+            <div>
+                <i id="weatherIcon"
+                class="fas fa-sun weather-icon"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN WEATHER CARDS -->
+
+    <div class="cards">
+
+        <div class="card glass">
+            <i class="fas fa-temperature-high"></i>
+            <h3>Temperature</h3>
+            <div class="value" id="tempCard">32°C</div>
+        </div>
+
+        <div class="card glass">
+            <i class="fas fa-wind"></i>
+            <h3>Wind Speed</h3>
+            <div class="value" id="wind">14 km/h</div>
+        </div>
+
+        <div class="card glass">
+            <i class="fas fa-droplet"></i>
+            <h3>Humidity</h3>
+            <div class="value" id="humidity">65%</div>
+        </div>
+
+        <div class="card glass">
+            <i class="fas fa-eye"></i>
+            <h3>Visibility</h3>
+            <div class="value">10 km</div>
+        </div>
+
+    </div>
+
+    <!-- AQI + REPORT -->
+
+    <div class="middle">
+
+        <div class="aqi-section glass">
+
+            <h2>Air Quality Index</h2>
+
+            <br>
+
+            <div class="aqi-circle">
+                <div class="inner-circle" id="aqi">
+                    75
+                </div>
+            </div>
+
+            <br>
+
+            <h3 id="aqiStatus">Moderate</h3>
+
+        </div>
+
+        <div class="health-report glass">
+
+            <h2>Health Risk Report</h2>
+
+            <div class="health-status">
+
+                Air quality is moderate.
+
+                Sensitive individuals may
+                experience breathing discomfort.
+
+                Consider reducing prolonged
+                outdoor activities.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card glass">
+            <h3>Avg Temp</h3>
+            <div class="stat-value">29°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Peak Temp</h3>
+            <div class="stat-value">38°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Best Temp</h3>
+            <div class="stat-value">24°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Avg AQI</h3>
+            <div class="stat-value">82</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Last Updated: <span id="time"></span>
+    </div>
+
+</div>
+
+<script scr="script.js"></script>
+
+</body>
+</html>
