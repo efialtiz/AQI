@@ -10,6 +10,7 @@ body{
     color:white;
     padding:30px;
     overflow-x:hidden;
+    padding-top: 130px;
 }
 body::before{
     content:"";
@@ -20,7 +21,7 @@ body::before{
 }
 
 .container{
-    max-width:1400px;
+    max-width:1450px;
     margin:auto;
 }
 

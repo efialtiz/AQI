@@ -1,16 +1,28 @@
 /* NAVBAR */
 
 .navbar{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:100%;
+    max-width: 1450px;
 
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin: auto;
-    max-width: 1400px;
-    padding:18px 30px;
-    border-radius:20px;
 
-    margin-bottom:25px;
+    padding:16px 28px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    z-index:1000;
 }
 
 .nav-left{
@@ -44,7 +56,6 @@
 }
 
 .nav-links a{
-
     text-decoration:none;
     color:white;
 
@@ -54,16 +65,15 @@
     padding:10px 18px;
     border-radius:12px;
 
-    transition:.3s;
+    transition:
+        background-color 0.12s ease,
+        transform 0.12s ease;
 }
 
 .nav-links a:hover{
-
     background:rgba(255,255,255,.1);
-
-    backdrop-filter:blur(10px);
+    transform:translateY(-3px);
 }
-
 .nav-search{
 
     display:flex;
@@ -105,7 +115,7 @@
 
     cursor:pointer;
 
-    transition:.3s;
+    transition:.1s;
 }
 
 .nav-search button:hover{
