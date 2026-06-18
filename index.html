@@ -36,10 +36,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <div class="nav-search">
 
-        <input
-            type="text"
-            id="city"
-            placeholder="Search city...">
+        <div class="search-wrapper">
+            <input
+                type="text"
+                id="city"
+                placeholder="Search city..."
+                autocomplete="off">
+            <div class="suggestions" id="suggestions"></div>
+        </div>
 
         <button onclick="searchCity()">
             <i class="fas fa-search"></i>
@@ -111,6 +115,32 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     </div>
 
+     <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card glass">
+            <h3>Feels Like</h3>
+            <div class="stat-value" id="feelsLike">29°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Max Temp</h3>
+            <div class="stat-value" id="maxTemp">38°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Min Temp</h3>
+            <div class="stat-value" id="minTemp">24°C</div>
+        </div>
+
+        <div class="stat-card glass">
+            <h3>Avg temp</h3>
+            <div class="stat-value" id="avgTemp">82°C</div>
+        </div>
+
+    </div>
+
     <!-- AQI + REPORT -->
 
     <div class="middle">
@@ -153,31 +183,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     </div>
 
-    <!-- STATISTICS -->
 
-    <div class="stats-grid">
-
-        <div class="stat-card glass">
-            <h3>Avg Temp</h3>
-            <div class="stat-value">29°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Peak Temp</h3>
-            <div class="stat-value">38°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Best Temp</h3>
-            <div class="stat-value">24°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Avg AQI</h3>
-            <div class="stat-value">82</div>
-        </div>
-
-    </div>
 
     <div class="footer">
         Last Updated: <span id="time"></span>
