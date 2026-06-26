@@ -13,6 +13,20 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 </head>
 <body>
 
+<div id="loader">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <h2>Detecting your location...</h2>
+
+        <p>Please wait while we fetch the latest weather.</p>
+
+    </div>
+
+</div>
+
 <video autoplay loop muted playsinline class="back-video">
     <source src="back_videos/background-weather.mp4" type="video/mp4">
 </video>
@@ -30,6 +44,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="maps.html">Maps</a></li>
+            <li><a href="forecast_detail.html">Forecast</a></li>
         </ul>
 
     </div>
@@ -71,14 +86,15 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                     Bhagalpur, India
                 </div>
 
-                <div id="condition">
+                <div id="weather" class="weather">
                     Clear Sky
                 </div>
             </div>
 
-            <div>
-                <i id="weatherIcon"
-                class="fas fa-sun weather-icon"></i>
+            <div class="hero-weather-icon">
+                <img id="weatherIcon"
+                    src="https://openweathermap.org/img/wn/01d@4x.png"
+                    alt="Weather Icon">
             </div>
 
         </div>
@@ -167,7 +183,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
             <h2>Health Risk Report</h2>
 
-            <div class="health-status">
+        <div class="health-status"
+             id="healthReport">
 
                 Air quality is moderate.
 
@@ -183,6 +200,99 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     </div>
 
+    <!-- AQI breakdown section -->
+    <section class="pollutants glass">
+
+        <h2>Air Composition</h2>
+
+        <div class="pollutant-grid">
+
+            <div class="pollutant">
+                <span>PM2.5</span>
+                <div class="progress">
+                    <div class="fill" id="pm25Bar"></div>
+                </div>
+                <span id="pm25Value">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>PM10</span>
+                <div class="progress">
+                    <div class="fill" id="pm10Bar"></div>
+                </div>
+                <span id="pm10Value">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>O₃</span>
+                <div class="progress">
+                    <div class="fill" id="o3Bar"></div>
+                </div>
+                <span id="o3Value">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>NO₂</span>
+                <div class="progress">
+                    <div class="fill" id="no2Bar"></div>
+                </div>
+                <span id="no2Value">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>CO</span>
+                <div class="progress">
+                    <div class="fill" id="coBar"></div>
+                </div>
+                <span id="coValue">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>NH3</span>
+                <div class="progress">
+                    <div class="fill" id="nh3Bar"></div>
+                </div>
+                <span id="nh3Value">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>NO</span>
+                <div class="progress">
+                    <div class="fill" id="noBar"></div>
+                </div>
+                <span id="noValue">0</span>
+            </div>
+
+            <div class="pollutant">
+                <span>SO₂</span>
+                <div class="progress">
+                    <div class="fill" id="so2Bar"></div>
+                </div>
+                <span id="so2Value">0</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Forecast Section -->
+    <section class="forecast glass">
+
+        <div class="forecast-header">
+            <div>
+                <h2>5-Day Weather Forecast</h2>
+                <p class="forecast-subtitle">
+                    Daily temperature and weather conditions
+                </p>
+            </div>
+            <a href="forecast_detail.html" class="forecast-btn">
+                Details
+            </a>
+        </div>
+
+        <div id="forecastCards" class="forecast-cards"></div>
+
+    </section>
 
 
     <div class="footer">

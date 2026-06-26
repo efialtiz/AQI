@@ -6,6 +6,11 @@
 }
 
 body{
+
+    background:#f5f7fb;
+
+    color:var(--text);
+
     min-height:100vh;
     color:white;
     padding:30px;
@@ -23,6 +28,7 @@ body::before{
 .container{
     max-width:1450px;
     margin:auto;
+
 }
 
 .glass{
@@ -53,6 +59,23 @@ body::before{
 .location{
     font-size:1.4rem;
     margin-top:10px;
+}
+
+.hero-weather-icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero-weather-icon img{
+    width:160px;
+    height:160px;
+    object-fit:contain;
+
+    filter:
+        drop-shadow(0 8px 18px rgba(0,0,0,.25));
+
+    transition:0.3s ease;
 }
 
 .weather-icon{
@@ -192,4 +215,204 @@ body::before{
     height:100%;
     object-fit:cover;
     z-index:-2;
+}
+
+/* AQI properties section */
+
+.pollutants{
+    margin-bottom:25px;
+    padding:30px;
+    border-radius:25px;
+}
+
+.pollutants h2{
+    margin-bottom:25px;
+}
+
+.pollutant-grid{
+    display:grid;
+    gap:20px;
+}
+
+.pollutant{
+    display:grid;
+    grid-template-columns:100px 1fr 80px;
+    align-items:center;
+    gap:15px;
+}
+
+.progress{
+    height:12px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #facc15,
+        #ef4444
+    );
+
+    transition:1s;
+}
+
+/* Forecast-section */
+
+.forecast{
+    margin-bottom:25px;
+    padding:30px;
+    border-radius:25px;
+}
+
+.forecast-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.toggle{
+    display:flex;
+    gap:10px;
+}
+
+.toggle-btn{
+    border:none;
+    padding:10px 20px;
+    border-radius:12px;
+    cursor:pointer;
+
+    background:rgba(255,255,255,.1);
+    color:white;
+}
+
+.toggle-btn.active{
+    background:#0ea5e9;
+}
+
+.forecast-cards{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+
+    gap:15px;
+}
+
+.forecast-card{
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+
+    background:rgba(255,255,255,.05);
+}
+.forecast-details{
+    display:flex;
+    align-items:center;
+}
+
+.forecast-btn{
+
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+
+    background:#0ea5e9;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+
+    box-shadow:0 8px 20px rgba(14,165,233,.25);
+}
+
+.forecast-btn:hover{
+
+    background:#0284c7;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 28px rgba(14,165,233,.35);
+}
+
+.forecast-btn:active{
+
+    transform:translateY(0);
+}
+
+/* ---------- Loading Screen ---------- */
+
+#loader{
+
+    position:fixed;
+    inset:0;
+
+    background:#ffffff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+
+    transition:.5s;
+}
+
+.loader-box{
+
+    text-align:center;
+}
+
+.spinner{
+
+    width:70px;
+    height:70px;
+
+    border:7px solid #e5e7eb;
+    border-top:7px solid #0ea5e9;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.loader-box h2{
+
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.loader-box p{
+
+    color:#6b7280;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
 }
