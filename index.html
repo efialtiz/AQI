@@ -27,8 +27,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 </div>
 
-<video autoplay loop muted playsinline class="back-video">
-    <source src="back_videos/background-weather.mp4" type="video/mp4">
+<video autoplay loop muted playsinline class="back-video" id="backgroundVideo">
+    <source src="back_videos/clear.mp4" type="video/mp4">
 </video>
 
 <div class="nav-bar">
@@ -51,6 +51,18 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <div class="nav-search">
 
+        <button
+            id="locationBtn"
+            class="location-btn"
+            title="Location permission denied. Click to enable location.">
+
+            <i
+                id="locationIcon"
+                class="fas fa-location-dot">
+            </i>
+
+        </button>
+
         <div class="search-wrapper">
             <input
                 type="text"
@@ -60,7 +72,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div class="suggestions" id="suggestions"></div>
         </div>
 
-        <button onclick="searchCity()">
+        <button onclick="searchCity()" id="searchbutton">
             <i class="fas fa-search"></i>
         </button>
 

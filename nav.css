@@ -72,7 +72,7 @@
 
 .nav-links a:hover{
     background:rgba(255,255,255,.1);
-    transform:translateY(-3px);
+    transform:scale(1.05);
 }
 .nav-search{
 
@@ -196,4 +196,43 @@
 
 .suggestion-item:not(:last-child){
     border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.location-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#0ea5e9;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.location-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#0284c7;
+
+}
+
+.location-btn i{
+
+    font-size:18px;
+
+}
+.location-on{
+    color:#ffffff;
+}
+
+.location-off{
+    color:rgba(255,255,255,.45)fnav;
 }

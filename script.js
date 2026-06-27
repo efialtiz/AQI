@@ -101,6 +101,11 @@ async function searchCity(latitude , longitude){
         document.getElementById("weatherIcon").src =
         `https://openweathermap.org/img/wn/${currentIcon}@4x.png`;
 
+        // background video change based on weather condition
+        const weatherMain = data.weather[0].main;
+        changeBackground(weatherMain); // change background video based on weather condition    
+        applyTheme(weatherMain); // apply theme based on weather condition
+
         document.getElementById("weatherIcon").alt =
         data.weather[0].main;
 
@@ -286,7 +291,24 @@ function calculateAQI(pm25){
 }
 
 window.onload = () => {
-    getCurrentLocation();   
+
+    const lat = localStorage.getItem("latitude");
+    const lon = localStorage.getItem("longitude");
+
+    if(lat && lon){
+
+        updateLocationIcon(true);
+
+        searchCity(lat, lon);
+
+    }else{
+
+        updateLocationIcon(false);
+
+        getCurrentLocation();
+
+    }
+
 };
 
 function getCurrentLocation(){
@@ -319,33 +341,250 @@ function successLocation(position){
     const latitude = position.coords.latitude;
     const longitude = position.coords.longitude;
 
+    localStorage.setItem("latitude", latitude);
+    localStorage.setItem("longitude", longitude);
+
+    updateLocationIcon(true);
+
     searchCity(latitude, longitude);
 
 }
 
 function errorLocation(error){
 
+    updateLocationIcon(false);
+
+    const savedLat = localStorage.getItem("latitude");
+    const savedLon = localStorage.getItem("longitude");
+
     switch(error.code){
 
         case error.PERMISSION_DENIED:
 
-            searchCity(25.2425,86.9842);
+            // If we already have a saved location,
+            // keep using it.
+            if(savedLat && savedLon){
+
+                searchCity(savedLat, savedLon);
+
+            }else{
+
+                searchCity(25.2425,86.9842);
+
+            }
+
             break;
 
         case error.POSITION_UNAVAILABLE:
 
-            searchCity(25.2425,86.9842);
+            if(savedLat && savedLon){
+
+                searchCity(savedLat, savedLon);
+
+            }else{
+
+                searchCity(25.2425,86.9842);
+
+            }
+
             break;
 
         case error.TIMEOUT:
 
-            searchCity(25.2425,86.9842);
+            if(savedLat && savedLon){
+
+                searchCity(savedLat, savedLon);
+
+            }else{
+
+                searchCity(25.2425,86.9842);
+
+            }
+
             break;
 
         default:
 
-            searchCity(25.2425,86.9842);
+            if(savedLat && savedLon){
+
+                searchCity(savedLat, savedLon);
+
+            }else{
+
+                searchCity(25.2425,86.9842);
+
+            }
 
     }
 
+}
+
+// location icon click event
+function updateLocationIcon(enabled){
+
+    const icon = document.getElementById("locationIcon");
+    const btn = document.getElementById("locationBtn");
+
+    icon.className = "fas fa-location-dot";
+
+    if(enabled){
+        icon.classList.remove("location-off");
+        icon.classList.add("location-on");
+        btn.title = "Using your current location";
+    }else{
+        icon.classList.remove("location-on");
+        icon.classList.add("location-off");
+        btn.title = "Location unavailable. Click to try again.";
+    }
+}
+
+document.getElementById("locationBtn")
+.addEventListener("click", () => {
+
+    getCurrentLocation();
+
+});
+
+// function to change background video based on weather condition
+function changeBackground(weather){
+
+    const video =
+        document.getElementById("backgroundVideo");
+
+    let file = "clear.mp4";
+
+    switch(weather){
+
+        case "Clear":
+            file = "clear.mp4";
+            break;
+
+        case "Clouds":
+            file = "cloudy.mp4";
+            break;
+
+        case "Rain":
+        case "Drizzle":
+            file = "rain.mp4";
+            break;
+
+        case "Snow":
+            file = "snow.mp4";
+            break;
+
+        case "Mist":
+        case "Fog":
+        case "Haze":
+        case "Smoke":
+            file = "fog.mp4";
+            break;
+
+        case "Squall":
+            file = "wind.mp4";
+            break;
+
+        case "Dust":
+        case "Sand":
+        case "Ash":
+        case "Tornado":
+        case "Thunderstorm":
+            file = "extreme.mp4";
+            break;
+
+        default:
+            file = "clear.mp4";
+    }
+
+    video.src = "back_videos/" + file;
+    video.load();
+    video.play();
+
+}
+
+// function to handle theme change
+function applyTheme(weather){
+
+    let accent = "#0ea5e9";
+    let secondary = "#38bdf8";
+    let aqiGradient =
+        "conic-gradient(#22c55e,#eab308,#ef4444)";
+
+    switch(weather){
+
+        case "Clear":
+            accent="#f59e0b";
+            secondary="#fbbf24";
+            aqiGradient="conic-gradient(#22c55e,#facc15,#ef4444)";
+            break;
+
+        case "Clouds":
+            accent="#3b82f6";
+            secondary="#60a5fa";
+            aqiGradient = "conic-gradient(#93c5fd, #60a5fa, #3b82f6)";
+
+            break;
+
+        case "Rain":
+            accent = "#16a34a";
+            secondary = "#4ade80";
+            aqiGradient = "conic-gradient(#bbf7d0, #4ade80, #16a34a, #14532d)";
+            break;
+
+        case "Thunderstorm":
+        case "Dust":
+        case "Sand":
+        case "Ash":
+            accent="#7c3aed";
+            secondary="#a78bfa";
+            aqiGradient="conic-gradient(#6d28d9,#7c3aed,#c026d3)";
+            break;
+
+        case "Snow":
+            accent="#38bdf8";
+            secondary="#e0f2fe";
+            aqiGradient="conic-gradient(#67e8f9,#38bdf8,#0ea5e9)";
+            break;
+
+        case "Mist":
+        case "Fog":
+        case "Haze":
+            accent="#64748b";
+            secondary="#94a3b8";
+            aqiGradient="conic-gradient(#84cc16,#d4d4d4,#71717a)";
+            break;
+    }
+
+    // Search Button
+    const searchBtn = document.querySelector("#searchbutton");
+    if(searchBtn){
+        searchBtn.style.background = accent;
+    }
+
+    // Location Button
+    const locationBtn =
+    document.getElementById("locationBtn");
+
+    if(locationBtn){
+        locationBtn.style.background = accent;
+    }
+
+    // Forecast Button
+    const forecastBtn = document.querySelector(".forecast-btn");
+    if(forecastBtn){
+        forecastBtn.style.background = accent;
+    }
+
+    // AQI Circle
+    const circle =
+    document.querySelector(".aqi-circle");
+
+    if(circle){
+        circle.style.background = aqiGradient;
+    }
+
+    // Progress bars
+    document.querySelectorAll(".fill").forEach(bar=>{
+        bar.style.background=
+        `linear-gradient(90deg,${secondary},${accent})`;
+    });
 }
