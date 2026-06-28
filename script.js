@@ -425,15 +425,12 @@ function updateLocationIcon(enabled){
     const icon = document.getElementById("locationIcon");
     const btn = document.getElementById("locationBtn");
 
-    icon.className = "fas fa-location-dot";
-
     if(enabled){
-        icon.classList.remove("location-off");
-        icon.classList.add("location-on");
+        icon.className = "fas fa-location-dot location-on";
         btn.title = "Using your current location";
-    }else{
-        icon.classList.remove("location-on");
-        icon.classList.add("location-off");
+    }
+    else{
+        icon.className = "fas fa-location-pin-lock location-off";
         btn.title = "Location unavailable. Click to try again.";
     }
 }
