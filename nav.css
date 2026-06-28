@@ -69,6 +69,9 @@
         background-color 0.12s ease,
         transform 0.12s ease;
 }
+.nav-links a i{
+    margin-right:6px;
+}
 
 .nav-links a:hover{
     background:rgba(255,255,255,.1);

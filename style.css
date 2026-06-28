@@ -5,6 +5,10 @@
     font-family:'Segoe UI',sans-serif;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
 
     background:#f5f7fb;
