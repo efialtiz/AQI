@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forecast | AQI Weather</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="forecast.css">
+    <link rel="stylesheet" href="../nav.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==========================================
+                    Background
+    =========================================== -->
+
+    <div class="background">
+        <video autoplay loop muted playsinline class="back-video" id="backgroundVideo">
+        <source src="../back_videos/extreme.mp4" type="video/mp4">
+</video>
+    </div>
+
+    <!-- ==========================================
+                    Navbar
+    =========================================== -->
+
+    <div class="nav-bar">
+    <nav class="navbar glass">
+
+    <div class="nav-left">
+
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            Weather
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+            <li><a href="../maps.html"><i class="fa-solid fa-map-location-dot"></i>Maps</a></li>
+            <li><a href="forecast.html"><i class="fa-solid fa-calendar-days"></i>Forecast</a></li>
+        </ul>
+
+    </div>
+
+    <div class="nav-search">
+
+        <button
+            id="locationBtn"
+            class="location-btn"
+            title="Location permission denied. Click to enable location.">
+
+            <i
+                id="locationIcon"
+                class="fa-solid fa-location-dot location-off">
+            </i>
+
+        </button>
+
+        <div class="search-wrapper">
+            <input
+                type="text"
+                id="city"
+                placeholder="Search city..."
+                autocomplete="off">
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <button onclick="searchCity()" id="searchbutton">
+            <i class="fa-solid fa-search"></i>
+        </button>
+
+    </div>
+
+    </nav>
+</div>
+    <!-- ==========================================
+                Main Container
+    =========================================== -->
+
+    <main class="container">
+
+        <!-- ==========================================
+                    Page Heading
+        =========================================== -->
+
+        <section class="page-title">
+
+            <h1>
+                5-Day Weather Forecast
+            </h1>
+
+            <p id="currentLocation">
+                📍 bhagalpur, In
+            </p>
+
+
+        </section>
+
+        <!-- ==========================================
+                    Hero Card
+        =========================================== -->
+
+        <section class="hero-card">
+
+            <div class="hero-left">
+
+                <div class="weather-icon">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="heroTemp">
+
+                        31°
+
+                    </h2>
+
+                    <h3 id="heroCondition">
+
+                        Mostly Sunny
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="hero-right">
+
+                <div class="hero-item">
+
+                    <span>High</span>
+
+                    <strong id="highTemp">
+
+                        34°
+
+                    </strong>
+
+                </div>
+
+                <div class="hero-item">
+
+                    <span>Low</span>
+
+                    <strong id="lowTemp">
+
+                        27°
+
+                    </strong>
+
+                </div>
+
+                <div class="hero-item">
+
+                    <span>Feels Like</span>
+
+                    <strong id="feelsLike">
+
+                        35°
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+                    Forecast Tabs
+        ====================    ======================= -->
+
+        <section class="forecast-tabs">
+
+            <button class="tab-btn active">Today</button>
+
+            <button class="tab-btn">Tomorrow</button>
+
+            <button class="tab-btn"></button>
+
+            <button class="tab-btn"></button>
+
+            <button class="tab-btn"></button>
+
+        </section>
+
+        <!-- ==========================================
+                    Timeline
+        =========================================== -->
+
+        <section class="timeline-wrapper">
+
+            <button class="scroll-btn left">
+
+                <i class="fa-solid fa-angle-left"></i>
+
+            </button>
+
+            <div class="timeline"
+                id="timeline">
+
+                <!-- Weather Card -->
+
+                <div class="timeline-card">
+
+                    <p>00:00</p>
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    <h3>27°</h3>
+
+                    <span>Clear</span>
+
+                </div>
+
+                <div class="timeline-card">
+
+                    <p>03:00</p>
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                    <h3>26°</h3>
+
+                    <span>Cloudy</span>
+
+                </div>
+
+                <!-- Sunrise -->
+
+                <div class="timeline-card sunrise">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <h4>Sunrise</h4>
+
+                    <p>05:42 AM</p>
+
+                </div>
+
+                <div class="timeline-card">
+
+                    <p>09:00</p>
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <h3>30°</h3>
+
+                    <span>Sunny</span>
+
+                </div>
+
+                <div class="timeline-card">
+
+                    <p>12:00</p>
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <h3>32°</h3>
+
+                    <span>Sunny</span>
+
+                </div>
+
+                <div class="timeline-card">
+
+                    <p>15:00</p>
+
+                    <i class="fa-solid fa-cloud-sun"></i>
+
+                    <h3>31°</h3>
+
+                    <span>Partly Cloudy</span>
+
+                </div>
+
+                <!-- Sunset -->
+
+                <div class="timeline-card sunset">
+
+                    <i class="fa-solid fa-cloud-sun"></i>
+
+                    <h4>Sunset</h4>
+
+                    <p>06:49 PM</p>
+
+                </div>
+
+                <div class="timeline-card">
+
+                    <p>21:00</p>
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    <h3>27°</h3>
+
+                    <span>Clear</span>
+
+                </div>
+
+            </div>
+
+            <button class="scroll-btn right">
+
+                <i class="fa-solid fa-angle-right"></i>
+
+            </button>
+
+        </section>
+
+        <!-- ==========================================
+                Day Progress
+        =========================================== -->
+
+        <!-- <section class="day-progress">
+
+            <div class="progress-line">
+
+                <div class="progress-fill"></div>
+
+            </div>
+
+            <div class="progress-icons">
+
+                <span>🌙</span>
+
+                <span>🌅</span>
+
+                <span>☀️</span>
+
+                <span>🌇</span>
+
+                <span>🌙</span>
+
+            </div>
+
+        </section> -->
+
+        <!-- ==========================================
+                Next 3 Days
+        =========================================== -->
+
+        <section class="next-days">
+
+            <h2>
+
+                Upcoming Forecast
+
+            </h2>
+
+            <div class="days-container">
+
+                <div class="day-card">
+
+                    <div>
+
+                        <h3>Sunday</h3>
+
+                        <p>Mostly Sunny</p>
+
+                    </div>
+
+                    <div>
+
+                        ☀️
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            33° / 26°
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="day-card">
+
+                    <div>
+
+                        <h3>Monday</h3>
+
+                        <p>Rain</p>
+
+                    </div>
+
+                    <div>
+
+                        🌧
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            30° / 24°
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="day-card">
+
+                    <div>
+
+                        <h3>Tuesday</h3>
+
+                        <p>Cloudy</p>
+
+                    </div>
+
+                    <div>
+
+                        ☁️
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            29° / 23°
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+                Footer
+    =========================================== -->
+
+    <footer>
+
+        <p>
+
+            AQI Weather Forecast • Designed with ❤️
+
+        </p>
+
+    </footer>
+
+    <script src="forecast.js"></script>
+
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-const apiKey = "68ed323b5dbb125242ec6e034f03b69b";
+ const apiKey = "68ed323b5dbb125242ec6e034f03b69b";
 const cityInput =
     document.getElementById("city");
 
@@ -34,9 +34,12 @@ async function getSuggestions() {
             div.addEventListener("click", () => {
                 cityInput.value = city.name;
                 suggestions.style.display = "none";
-                const latitude = city.lat;
-                const longitude = city.lon;
-                searchCity(latitude, longitude);
+                // const latitude = city.lat;
+                // const longitude = city.lon;
+                localStorage.setItem("latitude", city.lat);
+                localStorage.setItem("longitude", city.lon);
+
+                searchCity(localStorage.getItem("latitude"), localStorage.getItem("longitude"));
 
             });
 
@@ -66,11 +69,6 @@ cityInput.addEventListener("input", () => {
 
 
 async function searchCity(latitude , longitude){
-
-    // if(!latitude || longitude ){
-    //     alert("Enter a city");
-    //     return;
-    // };
     
     const url =`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&lang=en&units=metric&appid=${apiKey}`;
     
@@ -229,17 +227,9 @@ async function searchCity(latitude , longitude){
             forecastCards.appendChild(card);
         }
 
-        document.getElementById("loader").style.opacity = "0";
-
-        setTimeout(() => {
-
-            document.getElementById("loader").style.display = "none";
-
-        },500);
     }
     catch(error) {
         console.error("Error:", error);
-        document.getElementById("loader").style.display = "none";
     }
 
 
@@ -289,6 +279,33 @@ function calculateAQI(pm25){
 
     return 500;
 }
+
+window.addEventListener("load", () => {
+
+    const loader = document.getElementById("loader");
+
+    if (!sessionStorage.getItem("loaderShown")) {
+
+        loader.style.display = "flex";
+
+        setTimeout(() => {
+            loader.style.opacity = "0";
+
+            setTimeout(() => {
+                loader.style.display = "none";
+            }, 500);
+
+        }, 2500);
+
+        sessionStorage.setItem("loaderShown", "true");
+
+    } else {
+
+        loader.style.display = "none";
+
+    }
+
+});
 
 window.onload = () => {
 
