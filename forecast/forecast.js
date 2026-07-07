@@ -62,6 +62,9 @@ cityInput.addEventListener("input", () => {
 
 });
 
+if(localStorage.getItem("latitude") && localStorage.getItem("longitude")) {
+    forecasting();
+}
 const timeline = document.getElementById("timeline");
 const tabBtns = document.querySelectorAll(".tab-btn");
 
@@ -69,8 +72,8 @@ let dayCards = [];
 
 async function forecasting(){
 
-    const latitude = localStorage.getItem("latitude");
-    const longitude = localStorage.getItem("longitude");
+    let latitude = localStorage.getItem("latitude");
+    let longitude = localStorage.getItem("longitude");
 
     const forecastUrl =
     `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`;
@@ -78,9 +81,42 @@ async function forecasting(){
     const response = await fetch(forecastUrl);
     const data = await response.json();
 
+    console.log(data);
     document.getElementById("currentLocation").innerText =
         `${data.city.name}, ${data.city.country}`;
 
+    const currentIcon = data.list[0].weather[0].icon;
+
+    document.getElementById("weatherIcon").src =
+    `https://openweathermap.org/img/wn/${currentIcon}@4x.png`;
+
+    document.getElementById("weatherIcon").alt =
+    data.list[0].weather[0].main;
+
+    // weather icon rotation
+    const weatherIcon = document.querySelector(".weather-icon");
+
+    weatherIcon.classList.remove("rotate");
+
+    if(data.list[0].weather[0].main === "Clear"){
+        weatherIcon.classList.add("rotate");
+    }
+
+    document.getElementById("heroTemp").innerText =
+        `${Math.round(data.list[0].main.temp)}°`;
+
+    document.getElementById("heroCondition").innerText =
+        data.list[0].weather[0].description;
+
+    document.getElementById("highTemp").innerText =
+        `${Math.round(data.list[0].main.temp_max)}°`;
+
+    document.getElementById("lowTemp").innerText =
+        `${Math.round(data.list[0].main.temp_min)}°`;
+
+    document.getElementById("feelsLike").innerText =
+        `${Math.round(data.list[0].main.feels_like)}°`;
+    
     // ----------------------------
     // Group forecast by date
     // ----------------------------
@@ -115,7 +151,7 @@ async function forecasting(){
             tabBtns[i].textContent =
                 new Date(dates[i]).toLocaleDateString(
                     "en-US",
-                    {weekday:"short"}
+                    {weekday:"long"}
                 );
 
         }
@@ -129,13 +165,15 @@ async function forecasting(){
     timeline.innerHTML="";
     dayCards=[];
 
-    dates.forEach(date=>{
+    dates.forEach((date , dayIndex)=>{
 
         grouped[date].forEach((item,index)=>{
 
             const card=document.createElement("div");
 
             card.className="timeline-card";
+
+            card.dataset.day = dayIndex;
 
             if(index===0){
 
@@ -145,10 +183,6 @@ async function forecasting(){
 
             const formatted=new Date(item.dt_txt)
             .toLocaleString("en-IN",{
-
-                weekday:"short",
-                day:"numeric",
-                month:"short",
                 hour:"2-digit",
                 minute:"2-digit"
 
@@ -172,8 +206,24 @@ async function forecasting(){
         });
 
     });
-
+    highlightDay(0);
     updateButtons();
+
+}
+
+function highlightDay(dayIndex){
+
+    document.querySelectorAll(".timeline-card")
+    .forEach(card=>{
+
+        if(Number(card.dataset.day) === dayIndex){
+            card.classList.add("active-day");
+        }
+        else{
+            card.classList.remove("active-day");
+        }
+
+    });
 
 }
 
@@ -184,6 +234,8 @@ tabBtns.forEach((btn,index)=>{
         tabBtns.forEach(b=>b.classList.remove("active"));
 
         btn.classList.add("active");
+
+        highlightDay(index);   // <-- Add
 
         if(dayCards[index]){
 
@@ -223,6 +275,7 @@ timeline.addEventListener("scroll",()=>{
     if(tabBtns[active]){
 
         tabBtns[active].classList.add("active");
+        highlightDay(active);
 
     }
 

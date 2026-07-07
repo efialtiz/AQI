@@ -314,6 +314,10 @@ body{
 
     box-shadow:0 0 40px rgba(255,255,255,.08);
 
+}
+
+.weather-icon.rotate{
+
     animation:rotateSun 12s linear infinite;
 
 }
@@ -621,6 +625,23 @@ body{
     text-align:center;
 
     transition:var(--transition);
+    transition:.35s ease;
+
+    opacity:.45;
+
+    transform:scale(.95);
+
+}
+
+.timeline-card.active-day{
+
+    opacity:1;
+
+    transform:scale(1.05);
+
+    border:1px solid var(--primary);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
 
 }
 

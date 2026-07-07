@@ -70,54 +70,49 @@ cityInput.addEventListener("input", () => {
 
 async function searchCity(latitude , longitude){
     
-    const url =`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&lang=en&units=metric&appid=${apiKey}`;
-    
     const aqiUrl =`https://api.openweathermap.org/data/2.5/air_pollution?lat=${latitude}&lon=${longitude}&appid=${apiKey}`;
     
     const forecasturl = `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`;
 
     try {
-
-        const response = await fetch(url);
-        const data = await response.json();
         const aqiResponse = await fetch(aqiUrl);
         const aqiData = await aqiResponse.json();
+        const forecaseResponse = await fetch(forecasturl);
+        const forecastData = await forecaseResponse.json();
 
-        cityInput.value = data.name;
-        // console.log(data);
-        // console.log(aqiData);
+        cityInput.value = forecastData.city.name;
 
         document.getElementById("temp").innerText =
-            Math.round(data.main.temp) + "°C";
+            Math.round(forecastData.list[0].main.temp) + "°C";
 
         document.getElementById("location").innerText =
-            data.name;
-        document.getElementById("weather").innerText = data.weather[0].description;
+            forecastData.city.name;
+        document.getElementById("weather").innerText = forecastData.list[0].weather[0].description;
 
-        const currentIcon = data.weather[0].icon;
+        const currentIcon = forecastData.list[0].weather[0].icon;
 
         document.getElementById("weatherIcon").src =
         `https://openweathermap.org/img/wn/${currentIcon}@4x.png`;
 
         // background video change based on weather condition
-        const weatherMain = data.weather[0].main;
+        const weatherMain = forecastData.list[0].weather[0].main;
         changeBackground(weatherMain); // change background video based on weather condition    
         applyTheme(weatherMain); // apply theme based on weather condition
 
         document.getElementById("weatherIcon").alt =
-        data.weather[0].main;
+        forecastData.list[0].weather[0].main;
 
-        document.getElementById("tempCard").innerText = data.main.temp.toFixed(1) + "°C";
+        document.getElementById("tempCard").innerText = forecastData.list[0].main.temp.toFixed(1) + "°C";
 
-        document.getElementById("wind").innerText = data.wind.speed.toFixed(1) + " m/s";
+        document.getElementById("wind").innerText = forecastData.list[0].wind.speed.toFixed(1) + " m/s";
 
-        document.getElementById("humidity").innerText = data.main.humidity + "%";
+        document.getElementById("humidity").innerText = forecastData.list[0].main.humidity + "%";
         
         // features section
-        document.getElementById("feelsLike").innerText = Math.round(data.main.feels_like) + "°C";
-        document.getElementById("maxTemp").innerText = Math.round(data.main.temp_max) + "°C";
-        document.getElementById("minTemp").innerText = Math.round(data.main.temp_min) + "°C";
-        let avgtemp = (data.main.temp_max + data.main.temp_min)/2;
+        document.getElementById("feelsLike").innerText = Math.round(forecastData.list[0].main.feels_like) + "°C";
+        document.getElementById("maxTemp").innerText = Math.round(forecastData.list[0].main.temp_max) + "°C";
+        document.getElementById("minTemp").innerText = Math.round(forecastData.list[0].main.temp_min) + "°C";
+        let avgtemp = (forecastData.list[0].main.temp_max + forecastData.list[0].main.temp_min)/2;
         document.getElementById("avgTemp").innerText = Math.round(avgtemp) + "°C";
 
         // AQI section
@@ -188,9 +183,6 @@ async function searchCity(latitude , longitude){
             Math.min((comp.no / 100) * 100, 100) + "%";
 
         // forecast section
-        const forecaseResponse = await fetch(forecasturl);
-        const forecastData = await forecaseResponse.json();
-        console.log(forecastData);
 
         const forecastCards = document.getElementById("forecastCards");
         forecastCards.innerHTML = "";
@@ -314,13 +306,13 @@ window.onload = () => {
 
     if(lat && lon){
 
-        updateLocationIcon(true);
+        updateLocationIcon(localStorage.getItem("locationAccess") === "true");
 
         searchCity(lat, lon);
 
     }else{
 
-        updateLocationIcon(false);
+        updateLocationIcon(localStorage.getItem("locationAccess") === "true");
 
         getCurrentLocation();
 
@@ -328,136 +320,7 @@ window.onload = () => {
 
 };
 
-function getCurrentLocation(){
 
-    if(!navigator.geolocation){
-
-        alert("Geolocation is not supported by this browser.");
-        return;
-
-    }
-
-    navigator.geolocation.getCurrentPosition(
-
-        successLocation,
-
-        errorLocation,
-
-        {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 0
-        }
-
-    );
-
-}
-
-function successLocation(position){
-
-    const latitude = position.coords.latitude;
-    const longitude = position.coords.longitude;
-
-    localStorage.setItem("latitude", latitude);
-    localStorage.setItem("longitude", longitude);
-
-    updateLocationIcon(true);
-
-    searchCity(latitude, longitude);
-
-}
-
-function errorLocation(error){
-
-    updateLocationIcon(false);
-
-    const savedLat = localStorage.getItem("latitude");
-    const savedLon = localStorage.getItem("longitude");
-
-    switch(error.code){
-
-        case error.PERMISSION_DENIED:
-
-            // If we already have a saved location,
-            // keep using it.
-            if(savedLat && savedLon){
-
-                searchCity(savedLat, savedLon);
-
-            }else{
-
-                searchCity(25.2425,86.9842);
-
-            }
-
-            break;
-
-        case error.POSITION_UNAVAILABLE:
-
-            if(savedLat && savedLon){
-
-                searchCity(savedLat, savedLon);
-
-            }else{
-
-                searchCity(25.2425,86.9842);
-
-            }
-
-            break;
-
-        case error.TIMEOUT:
-
-            if(savedLat && savedLon){
-
-                searchCity(savedLat, savedLon);
-
-            }else{
-
-                searchCity(25.2425,86.9842);
-
-            }
-
-            break;
-
-        default:
-
-            if(savedLat && savedLon){
-
-                searchCity(savedLat, savedLon);
-
-            }else{
-
-                searchCity(25.2425,86.9842);
-
-            }
-
-    }
-
-}
-
-// location icon click event
-function updateLocationIcon(enabled){
-
-    const icon = document.getElementById("locationIcon");
-    const btn = document.getElementById("locationBtn");
-
-    if(enabled){
-        icon.className = "fas fa-location-dot location-on";
-        btn.title = "Using your current location";
-    }
-    else{
-        icon.className = "fas fa-location-pin-lock location-off";
-        btn.title = "Location unavailable. Click to try again.";
-    }
-}
-
-document.getElementById("locationBtn")
-.addEventListener("click", () => {
-
-    getCurrentLocation();
-
-});
 
 // function to change background video based on weather condition
 function changeBackground(weather){
