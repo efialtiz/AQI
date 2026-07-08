@@ -27,10 +27,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 </div>
 
-<video autoplay loop muted playsinline class="back-video" id="backgroundVideo">
-    <source src="back_videos/clear.mp4" type="video/mp4">
-</video>
-
 <div class="nav-bar">
     <nav class="navbar glass">
 
@@ -83,134 +79,191 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 <div class="container">
 
+    
     <!-- HERO SECTION -->
-
     <div class="hero glass">
 
         <div class="hero-content">
 
-            <div>
-                <div class="temperature" id="temp">
-                    32°C
+            <!-- Left Side -->
+
+            <div class="hero-left">
+                
+                <div class="hero-weather-icon">
+    
+                    <img
+                        id="weatherIcon"
+                        src="https://openweathermap.org/img/wn/01d@4x.png"
+                        alt="Weather Icon">
+    
+                </div>
+                <div class="hero-info">
+
+                    <div class="temperature" id="temp"> 
+                        32°C
+                    </div>
+
+                    <div class="location" id="location">
+                        Bhagalpur, India
+                    </div>
+
+                    <div class="weather" id="weather">
+                        Clear Sky
+                    </div>
+
                 </div>
 
-                <div class="location" id="location">
-                    Bhagalpur, India
-                </div>
 
-                <div id="weather" class="weather">
-                    Clear Sky
-                </div>
             </div>
 
-            <div class="hero-weather-icon">
-                <img id="weatherIcon"
-                    src="https://openweathermap.org/img/wn/01d@4x.png"
-                    alt="Weather Icon">
+            <!-- Right Side -->
+
+            <div class="hero-right">
+
+                <div class="hero-item">
+
+                    <span>High</span>
+
+                    <strong id="maxTemp">
+                        34°C
+                    </strong>
+
+                </div>
+
+                <div class="hero-item">
+
+                    <span>Low</span>
+
+                    <strong id="minTemp">
+                        27°C
+                    </strong>
+
+                </div>
+
+                <div class="hero-item">
+
+                    <span>Feels Like</span>
+
+                    <strong id="feelsLike">
+                        35°C
+                    </strong>
+
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- MAIN WEATHER CARDS -->
+    <!-- Dashboard -->
 
-    <div class="cards">
+    <section class="dashboard-grid">
 
-        <div class="card glass">
-            <i class="fas fa-temperature-high"></i>
-            <h3>Temperature</h3>
-            <div class="value" id="tempCard">32°C</div>
+        <!-- Today's Highlights -->
+
+        <div class="highlights glass">
+
+            <h2>Today's Highlights</h2>
+
+            <div class="highlight-grid">
+
+                <div class="highlight-card">
+
+                    <i class="fa-solid fa-wind"></i>
+
+                    <span>Wind Speed</span>
+
+                    <h3 id="wind">14 km/h</h3>
+
+                    <small>Moderate Breeze</small>
+
+                </div>
+
+                <div class="highlight-card">
+
+                    <i class="fa-solid fa-droplet"></i>
+
+                    <span>Humidity</span>
+
+                    <h3 id="humidity">65%</h3>
+
+                    <small>Comfortable</small>
+
+                </div>
+
+                <div class="highlight-card">
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                    <span>Pressure</span>
+
+                    <h3 id="pressure">1012 hPa</h3>
+
+                    <small>Normal</small>
+
+                </div>
+
+                <div class="highlight-card">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    <span>Visibility</span>
+
+                    <h3 id="visibility">10 km</h3>
+
+                    <small>Excellent</small>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="card glass">
-            <i class="fas fa-wind"></i>
-            <h3>Wind Speed</h3>
-            <div class="value" id="wind">14 km/h</div>
-        </div>
+        <!-- AQI -->
 
-        <div class="card glass">
-            <i class="fas fa-droplet"></i>
-            <h3>Humidity</h3>
-            <div class="value" id="humidity">65%</div>
-        </div>
+        <div class="aqi-panel glass">
 
-        <div class="card glass">
-            <i class="fas fa-eye"></i>
-            <h3>Visibility</h3>
-            <div class="value">10 km</div>
-        </div>
-
-    </div>
-
-     <!-- STATISTICS -->
-
-    <div class="stats-grid">
-
-        <div class="stat-card glass">
-            <h3>Feels Like</h3>
-            <div class="stat-value" id="feelsLike">29°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Max Temp</h3>
-            <div class="stat-value" id="maxTemp">38°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Min Temp</h3>
-            <div class="stat-value" id="minTemp">24°C</div>
-        </div>
-
-        <div class="stat-card glass">
-            <h3>Avg temp</h3>
-            <div class="stat-value" id="avgTemp">82°C</div>
-        </div>
-
-    </div>
-
-    <!-- AQI + REPORT -->
-
-    <div class="middle">
-
-        <div class="aqi-section glass">
-
-            <h2>Air Quality Index</h2>
-
-            <br>
+            <h2>Air Quality</h2>
 
             <div class="aqi-circle">
+
                 <div class="inner-circle" id="aqi">
+
                     80
+
                 </div>
+
             </div>
 
-            <br>
+            <h3 id="aqiStatus">
 
-            <h3 id="aqiStatus">Moderate</h3>
+                Moderate
+
+            </h3>
 
         </div>
 
-        <div class="health-report glass">
+    </section>
 
-            <h2>Health Risk Report</h2>
+    <!-- Health Report -->
+
+    <section class="health-report glass">
+
+        <h2>
+
+            Health Recommendation
+
+        </h2>
 
         <div class="health-status"
              id="healthReport">
 
-                Air quality is moderate.
-
-                Sensitive individuals may
-                experience breathing discomfort.
-
-                Consider reducing prolonged
-                outdoor activities.
-
-            </div>
+            Air quality is moderate.
 
         </div>
 
-    </div>
+    </section>
 
     <!-- AQI breakdown section -->
     <section class="pollutants glass">

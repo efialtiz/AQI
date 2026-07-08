@@ -77,9 +77,9 @@ async function searchCity(latitude , longitude){
     try {
         const aqiResponse = await fetch(aqiUrl);
         const aqiData = await aqiResponse.json();
-        console.log(aqiData);
         const forecaseResponse = await fetch(forecasturl);
         const forecastData = await forecaseResponse.json();
+        console.log(forecastData);
 
         cityInput.value = forecastData.city.name;
 
@@ -95,28 +95,19 @@ async function searchCity(latitude , longitude){
         document.getElementById("weatherIcon").src =
         `https://openweathermap.org/img/wn/${currentIcon}@4x.png`;
 
-        // background video change based on weather condition
-        const weatherMain = forecastData.list[0].weather[0].main;
-        changeBackground(weatherMain); // change background video based on weather condition    
-        applyTheme(weatherMain); // apply theme based on weather condition
-
         document.getElementById("weatherIcon").alt =
         forecastData.list[0].weather[0].main;
 
-        document.getElementById("tempCard").innerText = forecastData.list[0].main.temp.toFixed(1) + "°C";
-
-        document.getElementById("wind").innerText = forecastData.list[0].wind.speed.toFixed(1) + " m/s";
-
-        document.getElementById("humidity").innerText = forecastData.list[0].main.humidity + "%";
-        
-        // features section
-        document.getElementById("feelsLike").innerText = Math.round(forecastData.list[0].main.feels_like) + "°C";
+        //Hero Right Section
         document.getElementById("maxTemp").innerText = Math.round(forecastData.list[0].main.temp_max) + "°C";
         document.getElementById("minTemp").innerText = Math.round(forecastData.list[0].main.temp_min) + "°C";
-        let avgtemp = (forecastData.list[0].main.temp_max + forecastData.list[0].main.temp_min)/2;
-        document.getElementById("avgTemp").innerText = Math.round(avgtemp) + "°C";
+        document.getElementById("feelsLike").innerText = Math.round(forecastData.list[0].main.feels_like) + "°C";
 
-        // AQI section
+        // today's highlights
+        document.getElementById("wind").innerText = forecastData.list[0].wind.speed.toFixed(1) + " m/s";
+        document.getElementById("humidity").innerText = forecastData.list[0].main.humidity + "%";
+        document.getElementById("pressure").innerText = forecastData.list[0].main.pressure + " hPa";
+        document.getElementById("visibility").innerText = (forecastData.list[0].visibility / 1000).toFixed(1) + " km";
 
         // AQI calculation:
         const pm25 = aqiData.list[0].components.pm2_5;
@@ -128,8 +119,8 @@ async function searchCity(latitude , longitude){
         const currentAqiLevel = aqiData.list[0].main.aqi; // Assuming this is the current AQI level from the API
         const aqiValue = calculateAQI(pm25, pm10, co, no2, o3, so2, currentAqiLevel);
         document.getElementById("aqi").innerText = aqiValue;
+        
         let status = "";
-
         if(aqiValue <= 50)
             status = "Good";
         else if(aqiValue <= 100)
@@ -138,7 +129,7 @@ async function searchCity(latitude , longitude){
             status = "Unhealthy for Sensitive";
         else if(aqiValue <= 200)
             status = "Unhealthy";
-        else if(aqiValue <= 300)
+        else if(aqiValue > 200)
             status = "Very Unhealthy";
         else
             status = "Hazardous";
@@ -284,148 +275,3 @@ window.onload = () => {
 
 };
 
-
-
-// function to change background video based on weather condition
-function changeBackground(weather){
-
-    const video =
-        document.getElementById("backgroundVideo");
-
-    let file = "clear.mp4";
-
-    switch(weather){
-
-        case "Clear":
-            file = "clear.mp4";
-            break;
-
-        case "Clouds":
-            file = "cloudy.mp4";
-            break;
-
-        case "Rain":
-        case "Drizzle":
-            file = "rain.mp4";
-            break;
-
-        case "Snow":
-            file = "snow.mp4";
-            break;
-
-        case "Mist":
-        case "Fog":
-        case "Haze":
-        case "Smoke":
-            file = "fog.mp4";
-            break;
-
-        case "Squall":
-            file = "wind.mp4";
-            break;
-
-        case "Dust":
-        case "Sand":
-        case "Ash":
-        case "Tornado":
-        case "Thunderstorm":
-            file = "extreme.mp4";
-            break;
-
-        default:
-            file = "clear.mp4";
-    }
-
-    video.src = "back_videos/" + file;
-    video.load();
-    video.play();
-
-}
-
-// function to handle theme change
-function applyTheme(weather){
-
-    let accent = "#0ea5e9";
-    let secondary = "#38bdf8";
-    let aqiGradient =
-        "conic-gradient(#22c55e,#eab308,#ef4444)";
-
-    switch(weather){
-
-        case "Clear":
-            accent="#f59e0b";
-            secondary="#fbbf24";
-            aqiGradient="conic-gradient(#22c55e,#facc15,#ef4444)";
-            break;
-
-        case "Clouds":
-            accent="#3b82f6";
-            secondary="#60a5fa";
-            aqiGradient = "conic-gradient(#93c5fd, #60a5fa, #3b82f6)";
-
-            break;
-
-        case "Rain":
-            accent = "#16a34a";
-            secondary = "#4ade80";
-            aqiGradient = "conic-gradient(#bbf7d0, #4ade80, #16a34a, #14532d)";
-            break;
-
-        case "Thunderstorm":
-        case "Dust":
-        case "Sand":
-        case "Ash":
-            accent="#7c3aed";
-            secondary="#a78bfa";
-            aqiGradient="conic-gradient(#6d28d9,#7c3aed,#c026d3)";
-            break;
-
-        case "Snow":
-            accent="#38bdf8";
-            secondary="#e0f2fe";
-            aqiGradient="conic-gradient(#67e8f9,#38bdf8,#0ea5e9)";
-            break;
-
-        case "Mist":
-        case "Fog":
-        case "Haze":
-            accent="#64748b";
-            secondary="#94a3b8";
-            aqiGradient="conic-gradient(#84cc16,#d4d4d4,#71717a)";
-            break;
-    }
-
-    // Search Button
-    const searchBtn = document.querySelector("#searchbutton");
-    if(searchBtn){
-        searchBtn.style.background = accent;
-    }
-
-    // Location Button
-    const locationBtn =
-    document.getElementById("locationBtn");
-
-    if(locationBtn){
-        locationBtn.style.background = accent;
-    }
-
-    // Forecast Button
-    const forecastBtn = document.querySelector(".forecast-btn");
-    if(forecastBtn){
-        forecastBtn.style.background = accent;
-    }
-
-    // AQI Circle
-    const circle =
-    document.querySelector(".aqi-circle");
-
-    if(circle){
-        circle.style.background = aqiGradient;
-    }
-
-    // Progress bars
-    document.querySelectorAll(".fill").forEach(bar=>{
-        bar.style.background=
-        `linear-gradient(90deg,${secondary},${accent})`;
-    });
-}
