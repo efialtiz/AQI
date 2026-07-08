@@ -77,6 +77,7 @@ async function searchCity(latitude , longitude){
     try {
         const aqiResponse = await fetch(aqiUrl);
         const aqiData = await aqiResponse.json();
+        console.log(aqiData);
         const forecaseResponse = await fetch(forecasturl);
         const forecastData = await forecaseResponse.json();
 
@@ -119,7 +120,13 @@ async function searchCity(latitude , longitude){
 
         // AQI calculation:
         const pm25 = aqiData.list[0].components.pm2_5;
-        const aqiValue = calculateAQI(pm25);
+        const pm10 = aqiData.list[0].components.pm10;
+        const co = aqiData.list[0].components.co;
+        const no2 = aqiData.list[0].components.no2;
+        const o3 = aqiData.list[0].components.o3;
+        const so2 = aqiData.list[0].components.so2;
+        const currentAqiLevel = aqiData.list[0].main.aqi; // Assuming this is the current AQI level from the API
+        const aqiValue = calculateAQI(pm25, pm10, co, no2, o3, so2, currentAqiLevel);
         document.getElementById("aqi").innerText = aqiValue;
         let status = "";
 
@@ -140,41 +147,40 @@ async function searchCity(latitude , longitude){
 
         // AQI components 
         const comp = aqiData.list[0].components;
-
         document.getElementById("pm25Value").innerText =
             pm25.toFixed(1) + " µg/m³";
 
         document.getElementById("pm10Value").innerText =
-            comp.pm10.toFixed(1) + " µg/m³";
+            pm10.toFixed(1) + " µg/m³";
 
         document.getElementById("o3Value").innerText =
-            comp.o3.toFixed(1) + " µg/m³";
+            o3.toFixed(1) + " µg/m³";
 
         document.getElementById("no2Value").innerText =
-            comp.no2.toFixed(1) + " µg/m³";
+            no2.toFixed(1) + " µg/m³";
 
-        document.getElementById("coValue").innerText = comp.co.toFixed(1) + " µg/m³";
+        document.getElementById("coValue").innerText = co.toFixed(1) + " µg/m³";
         document.getElementById("nh3Value").innerText = comp.nh3.toFixed(1) + " µg/m³";
         document.getElementById("noValue").innerText = comp.no.toFixed(1) + " µg/m³";
-        document.getElementById("so2Value").innerText = comp.so2.toFixed(1) + " µg/m³";
+        document.getElementById("so2Value").innerText = so2.toFixed(1) + " µg/m³";
 
         document.getElementById("pm25Bar").style.width =
-            Math.min((comp.pm2_5 / 150) * 100, 100) + "%";
+            Math.min((pm25 / 150) * 100, 100) + "%";
 
         document.getElementById("pm10Bar").style.width =
-            Math.min((comp.pm10 / 200) * 100, 100) + "%";
+            Math.min((pm10 / 200) * 100, 100) + "%";
 
         document.getElementById("o3Bar").style.width =
-            Math.min((comp.o3 / 180) * 100, 100) + "%";
+            Math.min((o3 / 180) * 100, 100) + "%";
 
         document.getElementById("no2Bar").style.width =
-            Math.min((comp.no2 / 200) * 100, 100) + "%";
+            Math.min((no2 / 200) * 100, 100) + "%";
 
         document.getElementById("coBar").style.width =
-            Math.min((comp.co / 10000) * 100, 100) + "%";
+            Math.min((co / 10000) * 100, 100) + "%";
 
         document.getElementById("so2Bar").style.width =
-            Math.min((comp.so2 / 350) * 100, 100) + "%";
+            Math.min((so2 / 350) * 100, 100) + "%";
 
         document.getElementById("nh3Bar").style.width =
             Math.min((comp.nh3 / 200) * 100, 100) + "%";
@@ -228,49 +234,7 @@ async function searchCity(latitude , longitude){
 document.getElementById("time")
 .innerText =
 new Date().toLocaleString();
-}
-
-
-function calculateAQI(pm25){
-
-    const breakpoints = [
-
-        {cLow:0.0, cHigh:12.0, iLow:0, iHigh:50},
-
-        {cLow:12.1, cHigh:35.4, iLow:51, iHigh:100},
-
-        {cLow:35.5, cHigh:55.4, iLow:101, iHigh:150},
-
-        {cLow:55.5, cHigh:150.4, iLow:151, iHigh:200},
-
-        {cLow:150.5, cHigh:250.4, iLow:201, iHigh:300},
-
-        {cLow:250.5, cHigh:350.4, iLow:301, iHigh:400},
-
-        {cLow:350.5, cHigh:500.4, iLow:401, iHigh:500}
-
-    ];
-
-    for(const bp of breakpoints){
-
-        if(pm25 >= bp.cLow && pm25 <= bp.cHigh){
-
-            return Math.round(
-
-                ((bp.iHigh-bp.iLow)/(bp.cHigh-bp.cLow))
-                *
-                (pm25-bp.cLow)
-                +
-                bp.iLow
-
-            );
-
-        }
-
-    }
-
-    return 500;
-}
+}   
 
 window.addEventListener("load", () => {
 

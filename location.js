@@ -65,6 +65,9 @@ function successLocation(position){
     if(typeof searchCity === "function"){
         searchCity(latitude, longitude);
     }
+    if(typeof forecasting === "function"){
+        forecasting();
+    }
 
 
 }
