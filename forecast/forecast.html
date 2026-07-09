@@ -30,9 +30,7 @@
     =========================================== -->
 
     <div class="background">
-        <video autoplay loop muted playsinline class="back-video" id="backgroundVideo">
-        <source src="../back_videos/extreme.mp4" type="video/mp4">
-</video>
+
     </div>
 
     <!-- ==========================================
@@ -51,7 +49,7 @@
 
         <ul class="nav-links">
             <li><a href="../index.html"><i class="fa-solid fa-house"></i>Home</a></li>
-            <li><a href="../maps.html"><i class="fa-solid fa-map-location-dot"></i>Maps</a></li>
+            <li><a href="../maps/maps.html"><i class="fa-solid fa-map-location-dot"></i>Maps</a></li>
             <li><a href="forecast.html"><i class="fa-solid fa-calendar-days"></i>Forecast</a></li>
         </ul>
 
@@ -108,78 +106,6 @@
                 📍 bhagalpur, In
             </p>
 
-
-        </section>
-
-        <!-- ==========================================
-                    Hero Card
-        =========================================== -->
-
-        <section class="hero-card" id="heroCard">
-
-            <div class="hero-left">
-
-                <div class="weather-icon">
-                    <img id="weatherIcon" alt="Weather">
-                </div>
-
-                <div>
-
-                    <h2 id="heroTemp">
-
-                        31°
-
-                    </h2>
-
-                    <h3 id="heroCondition">
-
-                        Mostly Sunny
-
-                    </h3>
-
-                </div>
-
-            </div>
-
-            <div class="hero-right">
-
-                <div class="hero-item">
-
-                    <span>High</span>
-
-                    <strong id="highTemp">
-
-                        34°
-
-                    </strong>
-
-                </div>
-
-                <div class="hero-item">
-
-                    <span>Low</span>
-
-                    <strong id="lowTemp">
-
-                        27°
-
-                    </strong>
-
-                </div>
-
-                <div class="hero-item">
-
-                    <span>Feels Like</span>
-
-                    <strong id="feelsLike">
-
-                        35°
-
-                    </strong>
-
-                </div>
-
-            </div>
 
         </section>
 
@@ -325,34 +251,6 @@
         </section>
 
         <!-- ==========================================
-                Day Progress
-        =========================================== -->
-
-        <!-- <section class="day-progress">
-
-            <div class="progress-line">
-
-                <div class="progress-fill"></div>
-
-            </div>
-
-            <div class="progress-icons">
-
-                <span>🌙</span>
-
-                <span>🌅</span>
-
-                <span>☀️</span>
-
-                <span>🌇</span>
-
-                <span>🌙</span>
-
-            </div>
-
-        </section> -->
-
-        <!-- ==========================================
                 Next 3 Days
         =========================================== -->
 
@@ -370,23 +268,23 @@
 
                     <div>
 
-                        <h3>Sunday</h3>
+                        <h3 class="day-name">Sunday</h3>
 
-                        <p>Mostly Sunny</p>
+                        <p class="day-condition">Mostly Sunny</p>
 
+                    </div>
+
+                    <div >
+                        <img class="day-icon" src="" alt="Weather Icon">
                     </div>
 
                     <div>
 
-                        ☀️
+                        <strong class="day-temp">
 
-                    </div>
-
-                    <div>
-
-                        <strong>
-
-                            33° / 26°
+                            <span class="temp-high">36</span>
+                            /
+                            <span class="temp-low">26</span>
 
                         </strong>
 
@@ -398,23 +296,23 @@
 
                     <div>
 
-                        <h3>Monday</h3>
+                        <h3 class="day-name">Sunday</h3>
 
-                        <p>Rain</p>
+                        <p class="day-condition">Mostly Sunny</p>
 
+                    </div>
+
+                    <div >
+                        <img class="day-icon" src="" alt="Weather Icon">
                     </div>
 
                     <div>
 
-                        🌧
+                        <strong class="day-temp">
 
-                    </div>
-
-                    <div>
-
-                        <strong>
-
-                            30° / 24°
+                            <span class="temp-high">36</span>
+                            /
+                            <span class="temp-low">26</span>
 
                         </strong>
 
@@ -426,23 +324,52 @@
 
                     <div>
 
-                        <h3>Tuesday</h3>
+                        <h3 class="day-name">Monday</h3>
 
-                        <p>Cloudy</p>
+                        <p class="day-condition">Rain</p>
 
+                    </div>
+
+                    <div >
+                        <img class="day-icon" src="" alt="Weather Icon">
                     </div>
 
                     <div>
 
-                        ☁️
+                        <strong class="day-temp">
 
+                            <span class="temp-high">30</span>
+                            /
+                            <span class="temp-low">24</span>
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="day-card">
+
+                    <div>
+
+                        <h3 class="day-name">Tuesday</h3>
+
+                        <p class="day-condition">Cloudy</p>
+
+                    </div>
+
+                    <div >
+                        <img class="day-icon" src="" alt="Weather Icon">
                     </div>
 
                     <div>
 
-                        <strong>
+                        <strong class="day-temp">
 
-                            29° / 23°
+                            <span class="temp-high">29</span>
+                            /
+                            <span class="temp-low">23</span>
+
 
                         </strong>
 
@@ -469,6 +396,7 @@
         </p>
 
     </footer>
+    <script src="../locationSearch.js"></script>
     <script src="../location.js"></script>
     <script src="forecast.js"></script>
 

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../nav.css">
+    <link rel="stylesheet" href="maps.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+     <div class="nav-bar">
+    <nav class="navbar glass">
+
+    <div class="nav-left">
+
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            Weather
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+            <li><a href="maps.html"><i class="fa-solid fa-map-location-dot"></i>Maps</a></li>
+            <li><a href="../forecast/forecast.html"><i class="fa-solid fa-calendar-days"></i>Forecast</a></li>
+        </ul>
+
+    </div>
+
+    <div class="nav-search">
+
+        <button
+            id="locationBtn"
+            class="location-btn"
+            title="Location permission denied. Click to enable location.">
+
+            <i
+                id="locationIcon"
+                class="fa-solid fa-location-dot location-off">
+            </i>
+
+        </button>
+
+        <div class="search-wrapper">
+            <input
+                type="text"
+                id="city"
+                placeholder="Search city..."
+                autocomplete="off">
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <button onclick="searchCity()" id="searchbutton">
+            <i class="fa-solid fa-search"></i>
+        </button>
+
+    </div>
+
+    </nav>
+</div>
+
+
+</body>
+    <script src="../locationSearch.js"></script>
+    <script src="../location.js"></script>
+    <script src="maps.js"></script>
+</html>

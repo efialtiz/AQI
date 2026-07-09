@@ -49,8 +49,8 @@ if(locationBtn){
     locationBtn.addEventListener("click", getCurrentLocation);
 
 }
-// Function to handle successful location retrieval
 
+// Function to handle successful location retrieval
 function successLocation(position){
 
     const latitude = position.coords.latitude;

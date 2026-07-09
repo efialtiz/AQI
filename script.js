@@ -1,73 +1,3 @@
- const apiKey = "68ed323b5dbb125242ec6e034f03b69b";
-const cityInput =
-    document.getElementById("city");
-
-const suggestions =
-    document.getElementById("suggestions");
-
-async function getSuggestions() {
-
-    const query = cityInput.value.trim();
-
-    if(query.length < 2){
-        suggestions.style.display = "none";
-        return;
-    }
-
-    const url =
-    `https://api.openweathermap.org/geo/1.0/direct?q=${query}&limit=8&appid=${apiKey}`;
-
-    try{    
-
-        const response = await fetch(url);
-        const cities = await response.json();
-
-        suggestions.innerHTML = "";
-        cities.forEach(city => {
-
-            const div = document.createElement("div");
-
-            div.classList.add("suggestion-item");
-
-            div.textContent =`${city.name}${city.state ? ", " + city.state : ""}, ${city.country}`;
-
-            div.addEventListener("click", () => {
-                cityInput.value = city.name;
-                suggestions.style.display = "none";
-                // const latitude = city.lat;
-                // const longitude = city.lon;
-                localStorage.setItem("latitude", city.lat);
-                localStorage.setItem("longitude", city.lon);
-
-                searchCity(localStorage.getItem("latitude"), localStorage.getItem("longitude"));
-
-            });
-
-            suggestions.appendChild(div);
-        });
-
-        suggestions.style.display =
-            cities.length ? "block" : "none";
-
-    }
-    catch(error){
-        console.error(error);
-    }
-}
-
-let timer;
-
-cityInput.addEventListener("input", () => {
-
-    clearTimeout(timer);
-
-    timer = setTimeout(() => {
-        getSuggestions();
-    }, 300);
-
-});
-
-
 async function searchCity(latitude , longitude){
     
     const aqiUrl =`https://api.openweathermap.org/data/2.5/air_pollution?lat=${latitude}&lon=${longitude}&appid=${apiKey}`;
@@ -98,6 +28,8 @@ async function searchCity(latitude , longitude){
         document.getElementById("weatherIcon").alt =
         forecastData.list[0].weather[0].main;
 
+        //hero background video call
+        changeHeroVideo(forecastData.list[0].weather[0].main);
         //Hero Right Section
         document.getElementById("maxTemp").innerText = Math.round(forecastData.list[0].main.temp_max) + "°C";
         document.getElementById("minTemp").innerText = Math.round(forecastData.list[0].main.temp_min) + "°C";
@@ -184,37 +116,89 @@ async function searchCity(latitude , longitude){
         const forecastCards = document.getElementById("forecastCards");
         forecastCards.innerHTML = "";
 
-        for (let i = 0; i < forecastData.list.length; i += 8) {
+        // Group forecast by date
+        const grouped = {};
 
-            const item = forecastData.list[i];
+        forecastData.list.forEach(item => {
 
-            const day = new Date(item.dt * 1000)
-                .toLocaleDateString("en-US", {
-                    weekday: "short"
-                });
+            const date = item.dt_txt.split(" ")[0];
 
-            const icon = item.weather[0].icon;
+            if (!grouped[date]) {
+                grouped[date] = [];
+            }
+
+            grouped[date].push(item);
+
+        });
+
+        // Only first 5 days
+        const dates = Object.keys(grouped).slice(0, 5);
+
+        // Weather priority
+        const weatherPriority = {
+            Tornado: 8,
+            Thunderstorm: 7,
+            Snow: 6,
+            Rain: 5,
+            Drizzle: 4,
+            Mist: 3,
+            Fog: 3,
+            Haze: 3,
+            Smoke: 3,
+            Dust: 3,
+            Sand: 3,
+            Ash: 3,
+            Squall: 3,
+            Clouds: 2,
+            Clear: 1
+        };
+
+        dates.forEach(date => {
+
+            const dayForecast = grouped[date];
+
+            let representative = dayForecast[0];
+
+            let maxTemp = -Infinity;
+
+            dayForecast.forEach(item => {
+
+                maxTemp = Math.max(maxTemp, item.main.temp_max);
+
+                if (
+                    weatherPriority[item.weather[0].main] >
+                    weatherPriority[representative.weather[0].main]
+                ) {
+                    representative = item;
+                }
+
+            });
+
+
+            const dayName = new Date(date).toLocaleDateString("en-US", {
+                weekday: "short"
+            });
 
             const card = document.createElement("div");
-
             card.className = "forecast-card";
 
             card.innerHTML = `
-                <h3>${day}</h3>
+                <h3>${dayName}</h3>
 
                 <img
-                    src="https://openweathermap.org/img/wn/${icon}@2x.png"
-                    alt="weather">
+                    src="https://openweathermap.org/img/wn/${representative.weather[0].icon}@2x.png"
+                    alt="${representative.weather[0].main}">
 
                 <div class="stat-value">
-                    ${Math.round(item.main.temp)}°C
+                    ${Math.round(maxTemp)}°
                 </div>
 
-                <p>${item.weather[0].main}</p>
+                <p>${representative.weather[0].main}</p>
             `;
 
             forecastCards.appendChild(card);
-        }
+
+        });
 
     }
     catch(error) {
@@ -275,3 +259,43 @@ window.onload = () => {
 
 };
 
+// hero background video change based on weather
+const heroVideo =
+document.getElementById("heroVideo");
+
+function changeHeroVideo(weather){
+
+    let video = "back_videos/wind.mp4";
+
+    switch(weather){
+
+        case "Clouds":
+            video="back_videos/cloudy.mp4";
+            break;
+
+        case "Rain":
+        case "Drizzle":
+            video="back_videos/rain.mp4";
+            break;
+
+        case "Thunderstorm":
+            video="back_videos/extreme.mp4";
+            break;
+
+        case "Snow":
+            video="back_videos/snow.mp4";
+            break;
+
+        case "Mist":
+        case "Fog":
+        case "Haze":
+            video="back_videos/fog.mp4";
+            break;
+
+    }
+
+    heroVideo.src = video;
+
+    heroVideo.load();
+
+}

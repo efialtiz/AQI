@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --primary:#3B82F6;
+    --primary-light:#60A5FA;
+    --secondary:#2563EB;
+    --glass:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.18);
+    --shadow:0 10px 40px rgba(0,0,0,.25);
+    --radius:22px;
+    --transition:.35s ease;
+    --blur:8px;
+    --heading:2.4rem;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#07152b;
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+    padding:130px 30px 30px;
+}

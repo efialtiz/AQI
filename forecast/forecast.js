@@ -1,67 +1,3 @@
-const apiKey = "68ed323b5dbb125242ec6e034f03b69b";
-const cityInput =
-    document.getElementById("city");
-
-const suggestions = document.getElementById("suggestions");
-async function getSuggestions() {
-
-    const query = cityInput.value.trim();
-
-    if(query.length < 2){
-        suggestions.style.display = "none";
-        return;
-    }
-
-    const url =
-    `https://api.openweathermap.org/geo/1.0/direct?q=${query}&limit=8&appid=${apiKey}`;
-
-    try{    
-
-        const response = await fetch(url);
-        const cities = await response.json();
-
-        suggestions.innerHTML = "";
-        cities.forEach(city => {
-
-            const div = document.createElement("div");
-
-            div.classList.add("suggestion-item");
-
-            div.textContent =`${city.name}${city.state ? ", " + city.state : ""}, ${city.country}`;
-
-            div.addEventListener("click", () => {
-                cityInput.value = city.name;
-                suggestions.style.display = "none";
-                localStorage.setItem("latitude", city.lat);
-                localStorage.setItem("longitude", city.lon);
-                forecasting();
-
-            });
-
-            suggestions.appendChild(div);
-        });
-
-        suggestions.style.display =
-            cities.length ? "block" : "none";
-
-    }
-    catch(error){
-        console.error(error);
-    }
-}
-
-let timer;
-
-cityInput.addEventListener("input", () => {
-
-    clearTimeout(timer);
-
-    timer = setTimeout(() => {
-        getSuggestions();
-    }, 300);
-
-});
-
 if(localStorage.getItem("latitude") && localStorage.getItem("longitude")) {
     forecasting();
 }
@@ -84,38 +20,6 @@ async function forecasting(){
     console.log(data);
     document.getElementById("currentLocation").innerText =
         `${data.city.name}, ${data.city.country}`;
-
-    const currentIcon = data.list[0].weather[0].icon;
-
-    document.getElementById("weatherIcon").src =
-    `https://openweathermap.org/img/wn/${currentIcon}@4x.png`;
-
-    document.getElementById("weatherIcon").alt =
-    data.list[0].weather[0].main;
-
-    // weather icon rotation
-    const weatherIcon = document.querySelector(".weather-icon");
-
-    weatherIcon.classList.remove("rotate");
-
-    if(data.list[0].weather[0].main === "Clear"){
-        weatherIcon.classList.add("rotate");
-    }
-
-    document.getElementById("heroTemp").innerText =
-        `${Math.round(data.list[0].main.temp)}°`;
-
-    document.getElementById("heroCondition").innerText =
-        data.list[0].weather[0].description;
-
-    document.getElementById("highTemp").innerText =
-        `${Math.round(data.list[0].main.temp_max)}°`;
-
-    document.getElementById("lowTemp").innerText =
-        `${Math.round(data.list[0].main.temp_min)}°`;
-
-    document.getElementById("feelsLike").innerText =
-        `${Math.round(data.list[0].main.feels_like)}°`;
     
     // ----------------------------
     // Group forecast by date
@@ -209,7 +113,85 @@ async function forecasting(){
     highlightDay(0);
     updateButtons();
 
+    // day-cards
+    const forecastCards = document.querySelectorAll(".day-card");
+
+    for(let i = 1; i < dates.length; i++){
+
+        const dayForecast = grouped[dates[i]];
+
+        if(!dayForecast) continue;
+
+        const middleForecast =
+            dayForecast.find(item =>
+                item.dt_txt.includes("12:00:00")
+            ) || dayForecast[0];
+
+        const dayName = new Date(dates[i])
+            .toLocaleDateString("en-US",{
+                weekday:"long"
+            });
+
+        let maxTemp = -Infinity;
+        let minTemp = Infinity;
+
+        dayForecast.forEach(item=>{
+
+            maxTemp = Math.max(maxTemp, item.main.temp_max);
+            minTemp = Math.min(minTemp, item.main.temp_min);
+
+        });
+
+        let representative = dayForecast[0];
+
+        dayForecast.forEach(item => {
+
+            if (
+                weatherPriority[item.weather[0].main] >
+                weatherPriority[representative.weather[0].main]
+            ) {
+                representative = item;
+            }
+
+        });
+
+        const card = forecastCards[i-1];
+
+        card.querySelector(".day-name").innerText = dayName;
+
+        card.querySelector(".day-condition").innerText =
+            representative.weather[0].main;
+
+        card.querySelector(".day-icon").src =
+            `https://openweathermap.org/img/wn/${representative.weather[0].icon}@2x.png`;
+
+        card.querySelector(".temp-high").innerText =
+            `${Math.round(maxTemp)}°`;
+
+        card.querySelector(".temp-low").innerText =
+            `${Math.round(minTemp)}°`;
+
+    }
+
 }
+
+const weatherPriority = {
+    Thunderstorm: 7,
+    Snow: 6,
+    Rain: 5,
+    Drizzle: 4,
+    Mist: 3,
+    Fog: 3,
+    Haze: 3,
+    Smoke: 3,
+    Dust: 3,
+    Sand: 3,
+    Ash: 3,
+    Squall: 3,
+    Tornado: 8,
+    Clouds: 2,
+    Clear: 1
+};
 
 function highlightDay(dayIndex){
 
